@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Recibos verificables con QR y control diario por vendedor.
+
+**Para:** Negocios con cobradores o vendedores en calle · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Perfil del emisor con nombre, NIT, teléfono, dirección y logo.
