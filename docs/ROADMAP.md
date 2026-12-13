@@ -2,42 +2,111 @@
 
 > Recibos verificables con QR y control diario por vendedor.
 
-Ya programado: lista y alta, pantalla de detalle y formularios (recibos con ítems y total). Falta probarlo en un teléfono. Ver [ESTADO.md](ESTADO.md).
+La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formularios (ver [ESTADO.md](ESTADO.md)). Falta probarla en un teléfono.
 
-| Fase | Nombre | Días | Acumulado |
-|---|---|---|---|
-| 1 | Completar la base | 4 | 4 |
-| 2 | Núcleo de la propuesta | 10 | 14 |
-| 3 | Diferenciador | 5 | 19 |
-| 4 | Piloto y lanzamiento | 12 | 31 |
+## Resumen
+- **Objetivo:** Recibos verificables con QR y control diario por vendedor.
+- **Usuario:** Negocios con cobradores o vendedores en calle.
+- **Duración estimada:** 31 días (41 tareas, ~187 horas).
+- **Servidor:** necesario para QR de verificación.
 
-## Fase 1: Completar la base
-Dejar lo programado usable a diario.
+## Línea de tiempo
 
-**Entregable:** Probar la base en un teléfono, Editar y borrar registros.
+| Fase | Nombre | Objetivo | Días | Semana acumulada |
+|---|---|---|---|---|
+| 1 | Completar la base | Dejar lo ya programado verificado en un teléfono y permitir corregir errores de carga. | 4 | 1 |
+| 2 | Núcleo de la propuesta | Construir lo que el cliente usa cada semana. | 10 | 3 |
+| 3 | Diferenciador | Construir lo que justifica pagar por la app. | 5 | 4 |
+| 4 | Piloto y lanzamiento | Validar con clientes reales y publicar la versión 1.0.0. | 12 | 7 |
 
-**Depende de:** la base ya programada.
+## Hitos
 
-## Fase 2: Núcleo de la propuesta
-Construir lo que el cliente usa cada semana.
+### Hito 1 — Completar la base
+**Demo:** Corrijo un registro mal cargado y lo veo actualizado al reabrir la app.
 
-**Entregable:** Recibo numerado en PDF, QR de verificación, Usuarios vendedor.
+### Hito 2 — Núcleo de la propuesta
+**Demo:** Cuando guardo un recibo, recibe el número siguiente y genero su PDF; cuando escanean el QR del recibo, ven número, monto, fecha y si está vigente o anulado; cuando elijo el vendedor activo y emito, el recibo queda a su nombre.
 
-**Depende de:** fase 1.
+### Hito 3 — Diferenciador
+**Demo:** Cuando abro Cierre y elijo vendedor y fecha, veo la suma de recibos vigentes y la diferencia con lo entregado; cuando anulo un recibo y escribo el motivo, queda anulado y deja de sumar.
 
-## Fase 3: Diferenciador
-Construir lo que justifica pagar por la app.
+### Hito 4 — Piloto y lanzamiento
+**Demo:** Un cliente real la usa en su trabajo sin ayuda.
 
-**Entregable:** Cierre diario por vendedor, Anulación con motivo.
+## Detalle por fase
 
-**Depende de:** fase 2.
+### Fase 1 — Completar la base
+- **Objetivo:** Dejar lo ya programado verificado en un teléfono y permitir corregir errores de carga.
+- **Historias:** ninguna.
+- **Depende de:** la base programada.
+- **Duración:** 4 días, 24 horas.
+- **Entregables:**
+  - Instalar dependencias (npm install) y abrir la app en Expo Go
+  - Probar alta, lista y detalle en modo avión y anotar fallas
+  - Revisar que la base se cree y migre sola en una instalación limpia
+  - Editar registros reutilizando el formulario, con validación
+  - Borrar registros con confirmación y borrado de sus datos relacionados
+  - Pruebas de las funciones de edición y borrado
+  - Actualizar ESTADO.md y CHANGELOG
+- **Criterio de salida:**
+  - Creo, edito, borro y consulto en modo avión sin errores.
+  - Los datos siguen ahí al reiniciar la app.
 
-## Fase 4: Piloto y lanzamiento
-Validar con clientes reales y publicar.
+### Fase 2 — Núcleo de la propuesta
+- **Objetivo:** Construir lo que el cliente usa cada semana.
+- **Historias:** HU-01 Recibo numerado en PDF; HU-02 QR de verificación; HU-03 Usuarios vendedor.
+- **Depende de:** fase 1.
+- **Duración:** 10 días, 61 horas.
+- **Entregables:**
+  - Recibo numerado en PDF: Botón Compartir PDF en el detalle
+  - QR de verificación: Página pública de verificación y QR en el PDF
+  - Usuarios vendedor: Selector de vendedor con PIN
+- **Criterio de salida:**
+  - HU-01: recibe el número siguiente y genero su PDF.
+  - HU-02: ven número, monto, fecha y si está vigente o anulado.
+  - HU-03: el recibo queda a su nombre.
 
-**Entregable:** Piloto con 1 a 3 clientes, APK y release v1.0.0.
+### Fase 3 — Diferenciador
+- **Objetivo:** Construir lo que justifica pagar por la app.
+- **Historias:** HU-04 Cierre diario por vendedor; HU-05 Anulación con motivo.
+- **Depende de:** fase 2.
+- **Duración:** 5 días, 30 horas.
+- **Entregables:**
+  - Cierre diario por vendedor: Cierre diario con total y diferencia
+  - Anulación con motivo: Acción Anular con confirmación
+- **Criterio de salida:**
+  - HU-04: veo la suma de recibos vigentes y la diferencia con lo entregado.
+  - HU-05: queda anulado y deja de sumar.
 
-**Depende de:** fase 3.
+### Fase 4 — Piloto y lanzamiento
+- **Objetivo:** Validar con clientes reales y publicar la versión 1.0.0.
+- **Historias:** ninguna.
+- **Depende de:** fase 3.
+- **Duración:** 12 días, 72 horas.
+- **Entregables:**
+  - Preparar datos de ejemplo y guía de uso de una página
+  - Respaldo y restauración de la base antes de entregar la app a un cliente
+  - Generar el APK (configurar EAS o compilación local)
+  - Instalar en 1 a 3 clientes piloto y explicar el uso
+  - Seguimiento semanal durante dos semanas y registro de problemas
+  - Corregir los errores del piloto
+  - Íconos, nombre, textos y capturas para el README
+  - Publicar el release v1.0.0 y anotar precio acordado
+- **Criterio de salida:**
+  - El APK instala y funciona en un teléfono limpio.
+  - Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
 
-## Servidor
-Necesitan un servidor, todavía por definir: QR de verificación. Antes de empezarlas, decidí el servidor y anotá la decisión en PROPUESTA.md.
+## Riesgos y mitigaciones
+| Riesgo | Mitigación |
+|---|---|
+| La función no resuelve un problema real | Entrevistar a 5 clientes antes de la fase 2 |
+| El cliente no quiere cargar datos a mano | Medir el tiempo de carga en el piloto y simplificar formularios |
+| Se pierden los datos si se daña el teléfono | Respaldo y restauración antes del piloto |
+| El servidor agrega costo y mantenimiento | Validar la app sin conexión primero y elegir un plan gratuito para el piloto |
+| Un enlace compartido expone datos | Tokens largos, con vencimiento y sin datos de terceros |
+
+## Después de la 1.0
+- Versión iOS y publicación en tiendas.
+- Sincronización y respaldo en la nube.
+- Varios usuarios con permisos.
+- Lo que pidan los clientes del piloto y no haya entrado.
