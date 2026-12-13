@@ -1,284 +1,181 @@
-# Pantallas y flujos — RecibosYa
+# Pantallas — RecibosYa
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/recibo-numerado-en-pdf.tsx  (HU-01, propuesta)
+├── app/qr-verificacion.tsx  (HU-02, propuesta)
+├── app/usuarios-vendedor.tsx  (HU-03, propuesta)
+├── app/cierre-diario-vendedor.tsx  (HU-04, propuesta)
+└── app/anulacion-motivo.tsx  (HU-05, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Perfil del emisor | `app/perfil-del-emisor.tsx` | Lista / vista |
-| Clientes | `app/clientes.tsx` | Lista / vista |
-| Nuevo recibo | `app/nuevo-recibo.tsx` | Formulario |
-| Detalle de recibo | `app/detalle-de-recibo.tsx` | Detalle |
-| Historial | `app/historial.tsx` | Detalle |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Total emitido del mes y últimos recibos
-- **Acciones:** Nuevo recibo
+### HU-01 Recibo numerado en PDF — `app/recibo-numerado-en-pdf.tsx`
 
-**Bosquejo**
+**Qué muestra:** Botón Compartir PDF en el detalle.
+
+**Objetivo:** entregar un comprobante ordenado.
 
 ```
 ┌──────────────────────────────┐
-│ RecibosYa                    │
+│ ← Recibo numerado en PDF     │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Perfil del emisor        │
-│  ▸ Clientes                 │
-│  ▸ Detalle de recibo        │
-│  ▸ Historial                │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** guardo un recibo → recibe el número siguiente y genero su PDF.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Total emitido del mes y últimos recibos |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Dos recibos nunca comparten número, aunque se anule uno.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 QR de verificación — `app/qr-verificacion.tsx`
 
-### 2.2 Perfil del emisor
+**Qué muestra:** Página pública de verificación y QR en el PDF.
 
-- **Archivo:** `app/perfil-del-emisor.tsx`
-- **Qué muestra:** Nombre, NIT, teléfono, dirección, logo
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-01, HU-02 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** que el pagador confirme que es auténtico.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Perfil del emisor           │
+│ ← QR de verificación         │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** escanean el QR del recibo → ven número, monto, fecha y si está vigente o anulado.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay perfil. Tocá «Guardar» para empezar. |
-| Con datos | Nombre, NIT, teléfono, dirección, logo |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un token inexistente no muestra datos de nadie.» |
+| Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Usuarios vendedor — `app/usuarios-vendedor.tsx`
 
-### 2.3 Clientes
+**Qué muestra:** Selector de vendedor con PIN.
 
-- **Archivo:** `app/clientes.tsx`
-- **Qué muestra:** Lista de clientes frecuentes
-- **Acciones:** Crear, editar
-- **Historias relacionadas:** HU-02 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** saber quién cobró cada recibo.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Clientes                    │
+│ ← Usuarios vendedor          │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** elijo el vendedor activo y emito → el recibo queda a su nombre.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay clientes. Tocá «Crear» para empezar. |
-| Con datos | Lista de clientes frecuentes |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un vendedor desactivado no puede emitir.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Cierre diario por vendedor — `app/cierre-diario-vendedor.tsx`
 
-### 2.4 Nuevo recibo
+**Qué muestra:** Cierre diario con total y diferencia.
 
-- **Archivo:** `app/nuevo-recibo.tsx`
-- **Qué muestra:** Cliente, ítems, total, notas
-- **Acciones:** Emitir
-- **Historias relacionadas:** HU-02, HU-03, HU-05, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| numero | Numérico entero | Sí | Entero mayor o igual a 0 |
-| cliente id | Selector de clientes | No | Debe existir en `clientes` |
-| fecha | Fecha | Sí | Fecha real en formato AAAA-MM-DD |
-| concepto | Texto | No | Texto de 1 a 80 caracteres sin espacios sobrantes |
-| total | Numérico decimal | Sí | Mayor o igual a 0; Hasta 2 decimales |
-| anulado | Interruptor | Sí | 0 o 1 |
-
-**Bosquejo**
+**Objetivo:** cuadrar la plata al final del día.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Nuevo recibo                │
+│ ← Cierre diario por vendedor │
 ├──────────────────────────────┤
-│ numero                       │
-│ [____________________]       │
-│ cliente id                   │
-│ [____________________]       │
-│ fecha                        │
-│ [____________________]       │
-│ concepto                     │
-│ [____________________]       │
-│ total                        │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** abro Cierre y elijo vendedor y fecha → veo la suma de recibos vigentes y la diferencia con lo entregado.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay recibos. Tocá «Emitir» para empezar. |
-| Con datos | Cliente, ítems, total, notas |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un recibo emitido después del cierre se marca aparte.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Anulación con motivo — `app/anulacion-motivo.tsx`
 
-### 2.5 Detalle de recibo
+**Qué muestra:** Acción Anular con confirmación.
 
-- **Archivo:** `app/detalle-de-recibo.tsx`
-- **Qué muestra:** Vista previa con número y estado
-- **Acciones:** Compartir PDF, anular
-- **Historias relacionadas:** HU-03, HU-04, HU-05, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** corregir errores sin borrar el rastro.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Detalle de recibo           │
+│ ← Anulación con motivo       │
 ├──────────────────────────────┤
-│ fecha                        │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** anulo un recibo y escribo el motivo → queda anulado y deja de sumar.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay recibos. Tocá «Compartir PDF» para empezar. |
-| Con datos | Vista previa con número y estado |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No se puede anular sin motivo ni anular dos veces.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.6 Historial
-
-- **Archivo:** `app/historial.tsx`
-- **Qué muestra:** Lista con filtros por mes y estado
-- **Acciones:** Exportar CSV
-- **Historias relacionadas:** HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Historial                   │
-├──────────────────────────────┤
-│ nombre                       │
-│ Resumen / totales            │
-├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Lista con filtros por mes y estado |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Configurar el perfil del emisor**
-
-```
-intento emitir un recibo  →  la app me lleva a completar al menos nombre y teléfono
-```
-
-**HU-02 — Guardar clientes frecuentes**
-
-```
-creo un recibo y lo elijo  →  sus datos se completan solos
-```
-
-**HU-03 — Emitir recibos con varios ítems**
-
-```
-agrego 2 × 50 y 1 × 120  →  el total muestra 220 y al emitir recibe el número siguiente correlativo
-```
-
-**HU-04 — PDF y compartir**
-
-```
-toco «Compartir»  →  se genera el PDF y se abre el menú de compartir
-```
-
-**HU-05 — Anular recibos**
-
-```
-lo anulo con motivo  →  queda marcado «ANULADO», conserva su número y no suma a los totales
-```
-
-**HU-06 — Exportar lo emitido**
-
-```
-toco «Exportar CSV»  →  el archivo incluye todos con una columna de estado
-```
