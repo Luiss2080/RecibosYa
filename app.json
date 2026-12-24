@@ -2,23 +2,58 @@
   "expo": {
     "name": "RecibosYa",
     "slug": "recibosya",
+    "description": "Recibos y notas de venta en PDF con numeración correlativa, QR de verificación, vendedores con PIN, cierre diario y anulación con motivo, sin conexión.",
     "scheme": "recibosya",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.recibosya"
     },
     "android": {
-      "package": "com.luiss2080.recibosya"
+      "package": "com.luiss2080.recibosya",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#1E40AF"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#2563EB"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "RecibosYa usa la cámara para leer el QR de verificación de un recibo."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1E40AF"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "RecibosYa",
+      "themeColor": "#1E40AF",
+      "backgroundColor": "#F1F5F9"
     }
   }
 }
