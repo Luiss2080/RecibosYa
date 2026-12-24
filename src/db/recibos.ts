@@ -144,3 +144,11 @@ export async function datosParaDuplicar(db: SQLiteDatabase, id: number): Promise
 export async function numerosEmitidos(db: SQLiteDatabase): Promise<number[]> {
   return (await db.getAllAsync<{ numero: number }>('SELECT numero FROM recibos ORDER BY numero')).map((f) => f.numero);
 }
+
+/** Busca por el código corto (12 caracteres del token, sin guiones); null si no hay exactamente uno. */
+export async function obtenerPorCodigo(db: SQLiteDatabase, codigo: string): Promise<Recibo | null> {
+  const c = codigo.replace(/[^a-z0-9]/gi, '').toLowerCase();
+  if (c.length !== 12) return null;
+  const filas = await db.getAllAsync<Recibo>(`${SELECT_RECIBO} WHERE substr(r.token, 1, 12) = ? LIMIT 2`, c);
+  return filas.length === 1 ? filas[0] : null;
+}
