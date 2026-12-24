@@ -12,10 +12,10 @@ type Item = { clave: string; titulo: string; icono: keyof typeof Ionicons.glyphM
 
 const IZQUIERDA: Item[] = [
   { clave: 'inicio', titulo: 'Inicio', icono: 'home-outline', iconoActivo: 'home', ruta: '/' },
-  { clave: 'cotizaciones', titulo: 'Cotizaciones', icono: 'document-text-outline', iconoActivo: 'document-text', ruta: '/cotizaciones' },
+  { clave: 'recibos', titulo: 'Recibos', icono: 'receipt-outline', iconoActivo: 'receipt', ruta: '/recibos' },
 ];
 const DERECHA: Item[] = [
-  { clave: 'seguimiento', titulo: 'Seguimiento', icono: 'chatbubbles-outline', iconoActivo: 'chatbubbles', ruta: '/seguimiento' },
+  { clave: 'cierre', titulo: 'Cierre', icono: 'lock-closed-outline', iconoActivo: 'lock-closed', ruta: '/cierre' },
   { clave: 'ajustes', titulo: 'Cuenta', icono: 'person-circle-outline', iconoActivo: 'person-circle', ruta: '/ajustes' },
 ];
 
@@ -24,7 +24,7 @@ const ALTO_BARRA = 66;
 const SOBRESALE = 26;
 export const ALTO_TOTAL_BARRA = ALTO_BARRA + SOBRESALE;
 
-/** Barra inferior oscura con botón central elevado para cotizar (como «Pagar» en CrucePass). */
+/** Barra inferior oscura con botón central elevado para emitir (como «Pagar» en CrucePass). */
 export function BarraInferior({ activa }: { activa: string }) {
   const item = (i: Item) => {
     const esActiva = i.clave === activa;
@@ -54,12 +54,12 @@ export function BarraInferior({ activa }: { activa: string }) {
       </View>
       <View className="flex-1 flex-row items-end px-[6px]">
         {IZQUIERDA.map(item)}
-        <Pulsa accessibilityLabel="Nueva cotización" onPress={() => router.push('/cotizacion')} className="h-[92px] flex-[1.15] items-center justify-end gap-[3px] pb-[9px]">
+        <Pulsa accessibilityLabel="Emitir recibo" onPress={() => router.push('/recibo')} className="h-[92px] flex-[1.15] items-center justify-end gap-[3px] pb-[9px]">
           <View className="h-[62px] w-[62px] items-center justify-center rounded-pildora border-4 border-fondo bg-marca shadow-flotante">
             <FondoDegradado colores={degradados.icono} radio={31} />
             <Ionicons name="add" size={32} color={colores.blanco} />
           </View>
-          <Text className="font-extra text-[12px] text-marca-claro">Cotizar</Text>
+          <Text className="font-extra text-[12px] text-marca-claro">Emitir</Text>
         </Pulsa>
         {DERECHA.map(item)}
       </View>

@@ -10,6 +10,8 @@ import { usePaleta } from '../../ui/paleta';
 
 type Props = {
   texto: string;
+  /** Texto para lectores de pantalla cuando el botón es solo un ícono. */
+  etiqueta?: string;
   onPress: () => void;
   icono?: keyof typeof Ionicons.glyphMap;
   cargando?: boolean;
@@ -27,7 +29,7 @@ const VARIANTE = {
 } as const;
 
 /** Botón en píldora: principal con el degradado de marca, o secundario con contorno. */
-export function BotonDegradado({ texto, onPress, icono, cargando, deshabilitado, className = '', style, variante = 'marca' }: Props) {
+export function BotonDegradado({ texto, etiqueta, onPress, icono, cargando, deshabilitado, className = '', style, variante = 'marca' }: Props) {
   const pal = usePaleta();
   const inactivo = deshabilitado || cargando;
   const tinta = variante === 'contorno' ? pal.acento : colores.blanco;
@@ -35,7 +37,7 @@ export function BotonDegradado({ texto, onPress, icono, cargando, deshabilitado,
     <Pulsa
       onPress={onPress}
       disabled={inactivo}
-      accessibilityLabel={texto}
+      accessibilityLabel={etiqueta ?? texto}
       accessibilityState={{ disabled: !!inactivo, busy: !!cargando }}
       className={`h-[54px] justify-center rounded-pildora px-[18px] ${VARIANTE[variante]} ${inactivo ? 'opacity-[0.55]' : ''} ${className}`}
       style={style}
@@ -47,9 +49,11 @@ export function BotonDegradado({ texto, onPress, icono, cargando, deshabilitado,
         ) : (
           <>
             {icono ? <Ionicons name={icono} size={20} color={tinta} /> : null}
-            <Text className={`font-extra text-[16px] ${variante === 'contorno' ? 'text-acento' : 'text-white'}`} numberOfLines={1}>
-              {texto}
-            </Text>
+            {texto ? (
+              <Text className={`font-extra text-[16px] ${variante === 'contorno' ? 'text-acento' : 'text-white'}`} numberOfLines={1}>
+                {texto}
+              </Text>
+            ) : null}
           </>
         )}
       </View>
