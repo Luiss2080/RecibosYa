@@ -2,7 +2,7 @@ export const NOMBRE = 'RecibosYa';
 export const ESLOGAN = 'Recibos y notas de venta al toque';
 
 export const colores = {
-  // Marca (Ãazul)
+  // Marca (azul)
   primario: '#3b82f6',
   secundario: '#1e40af',
   claro: '#93c5fd',
