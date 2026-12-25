@@ -25,18 +25,20 @@ type PropsBarras = {
   colorA?: string;
   colorB?: string;
   alto?: number;
+  /** Solo dibuja la serie b, centrada (gráfico de una sola serie). */
+  sencilla?: boolean;
   /** Texto para lectores de pantalla de cada grupo. */
   describir: (d: SerieBarras) => string;
 };
 
 /** Barras dobles (por ejemplo vendido por día o por mes) que crecen al aparecer. */
-export function BarrasDobles({ datos, colorA = colores.deuda, colorB = colores.primario, alto = 150, describir }: PropsBarras) {
+export function BarrasDobles({ datos, colorA = colores.deuda, colorB = colores.primario, alto = 150, describir, sencilla }: PropsBarras) {
   const pal = usePaleta();
   const [ancho, setAncho] = useState(0);
   // Ids propios: en web dos gráficos con el mismo id de degradado se pisan.
   const [id] = useState(() => `b${Math.random().toString(36).slice(2, 8)}`);
   const p = useProgreso(900, datos.map((d) => `${d.a}-${d.b}`).join('|'));
-  const maximo = Math.max(1, ...datos.flatMap((d) => [d.a, d.b]));
+  const maximo = Math.max(1, ...datos.flatMap((d) => (sencilla ? [d.b] : [d.a, d.b])));
   const grupo = datos.length ? ancho / datos.length : 0;
   const barra = Math.max(6, Math.min(18, grupo * 0.28));
   return (
@@ -62,8 +64,8 @@ export function BarrasDobles({ datos, colorA = colores.deuda, colorB = colores.p
             const hB = Math.max(3, (d.b / maximo) * (alto - 8) * p);
             return (
               <G key={d.etiqueta + i}>
-                <Rect x={centro - barra - 2} y={alto - hA} width={barra} height={hA} rx={barra / 2} fill={`url(#${id}a)`} />
-                <Rect x={centro + 2} y={alto - hB} width={barra} height={hB} rx={barra / 2} fill={`url(#${id}b)`} />
+                {sencilla ? null : <Rect x={centro - barra - 2} y={alto - hA} width={barra} height={hA} rx={barra / 2} fill={`url(#${id}a)`} />}
+                <Rect x={sencilla ? centro - barra / 2 : centro + 2} y={alto - hB} width={barra} height={hB} rx={barra / 2} fill={`url(#${id}b)`} />
               </G>
             );
           })}

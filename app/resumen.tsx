@@ -109,7 +109,7 @@ export default function Resumen() {
               <TituloSeccion titulo={modo === 'dia' ? 'Últimos 7 días' : 'Últimos 6 meses'} subtitulo="Solo recibos vigentes" />
               <BarrasDobles
                 datos={datos.serie.map((p) => ({ etiqueta: modo === 'dia' ? p.fecha.slice(8) : mesCorto(p.fecha), a: 0, b: p.total, resaltada: modo === 'dia' ? p.fecha === hoy : p.fecha.slice(0, 7) === hoy.slice(0, 7) }))}
-                colorA="transparent"
+                sencilla
                 colorB={colores.primario}
                 describir={(d) => `${d.etiqueta}: ${formatearMonto(d.b)}`}
                 alto={esTablet ? 200 : 150}
