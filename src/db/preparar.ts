@@ -5,7 +5,7 @@ import { PLANTILLAS_INICIALES } from '../lib/mensajes';
 import { buscarUsuario, crearUsuario } from './cuentas';
 import { sembrarDemo } from './demo';
 import { migrarBaseDeDatos, migrarCuentas } from './index';
-import { guardarNombreNegocio } from './negocio';
+import { guardarNombreNegocio, tieneNegocio } from './negocio';
 
 /** Prepara la base de cuentas al abrir la app: migra y, en desarrollo, crea las cuentas de demostración. */
 export async function prepararCuentas(db: SQLiteDatabase): Promise<void> {
@@ -27,8 +27,7 @@ export async function prepararTienda(db: SQLiteDatabase, tienda: string, nombreN
     await db.runAsync('INSERT OR IGNORE INTO plantillas (clave, nombre, texto) VALUES (?, ?, ?)', p.clave, p.nombre, p.texto);
   }
   if (tienda === 'demo' && __DEV__) await sembrarDemo(db);
-  const tiene = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM negocio');
-  if (!tiene?.n) {
+  if (!(await tieneNegocio(db))) {
     const nombre = nombreNuevo?.trim() || TIENDAS_DEMO[tienda];
     if (nombre) await guardarNombreNegocio(db, nombre);
   }
