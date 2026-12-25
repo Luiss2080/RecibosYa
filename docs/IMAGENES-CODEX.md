@@ -269,4 +269,14 @@ Rubro: {RUBRO}
 
 ## Inventario
 
-Se completa al recibir las imágenes (ver la sección final de `docs/AUDITORIA.md`).
+**Todas las imágenes de hoy son PROVISIONALES.** Codex se quedó sin cupo hasta el 26/12/2026 a las 22:20.
+Cuando vuelva, se generan con los prompts de arriba y se reemplazan en las mismas rutas, con un commit por imagen.
+
+| Grupo | Estado provisional |
+|---|---|
+| `marca/` (icon, adaptive-icon, splash, favicon, pdf-marca) | Propias: degradado azul (#2563EB a #1E40AF) con un recibo blanco y un check verde, sin texto. Las dibuja un script con pngjs (en el equipo no hay Python ni Pillow). |
+| `cabeceras/`, `decor/` | Prestadas de CuentaClara (misma familia, azul cielo, escena de tienda). |
+| `ilustraciones/` | Prestadas de CuentaClara, AlquiLibre y FlashPay (tienda, recibo, marco QR, reporte, respaldo, operación fallida). |
+| `vacios/` | Prestadas de CuentaClara, AlquiLibre (recibos), TurnoYa (caja) y FlashPay (marco QR). |
+| `categorias/` | Prestadas de CuentaClara (abarrotes, bebidas, panadería como comida, higiene como belleza, otros), CotizaYa (imprenta, carpintería, instalación) y FlashPay (ropa). |
+| `bienvenida/` | Prestadas de CuentaClara (cobrar, confirmar, libreta). |
