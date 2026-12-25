@@ -111,6 +111,7 @@ export default function CierreDia() {
     </Aparece>
   );
 
+  const cantidad = cierre?.cantidad ?? calculo.cantidad;
   const resumen = (
     <Aparece indice={1}>
       <Hoja relleno={espacios.xl} className="gap-s">
@@ -118,7 +119,7 @@ export default function CierreDia() {
           <TituloSeccion titulo={cierre ? 'Día cerrado' : 'Por cerrar'} subtitulo={`${vendedor?.nombre ?? ''} · ${fechaCorta(fecha)}`} />
           {cierre ? <Insignia texto="Cerrado" tono="exito" icono="lock-closed" /> : null}
         </View>
-        <FilaDato etiqueta={`Esperado (${cierre?.cantidad ?? calculo.cantidad} recibos vigentes)`} valor={formatearMonto(cierre?.esperado ?? calculo.esperado)} destacado />
+        <FilaDato etiqueta={`Esperado (${cantidad} ${cantidad === 1 ? 'recibo vigente' : 'recibos vigentes'})`} valor={formatearMonto(cierre?.esperado ?? calculo.esperado)} destacado />
         {calculo.anulados ? <FilaDato etiqueta={`Anulados (${calculo.anulados}, no suman)`} valor={formatearMonto(calculo.montoAnulado)} /> : null}
         {cierre ? <FilaDato etiqueta="Entregado" valor={formatearMonto(cierre.entregado)} destacado /> : null}
         {vistaDif != null ? <FilaDato etiqueta={textoDiferencia(vistaDif).texto} valor={formatearMonto(Math.abs(vistaDif))} color={textoDiferencia(vistaDif).tono === 'deuda' ? pal.peligro : textoDiferencia(vistaDif).tono === 'exito' ? pal.exito : undefined} separador={!!cierre?.nota} /> : null}
