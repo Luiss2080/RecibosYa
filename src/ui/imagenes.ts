@@ -1,5 +1,5 @@
 /**
- * Catálogo central de imágenes. Las pantallas piden las imágenes por nombre desde aquí,
+ * Inventario central de imágenes. Las pantallas piden las imágenes por nombre desde aquí,
  * así un cambio de archivo se hace en un solo lugar. Organización en assets/images/:
  * marca/ (ícono, splash, PDF), cabeceras/, decor/, ilustraciones/, bienvenida/, vacios/ y categorias/ (rubros).
  */

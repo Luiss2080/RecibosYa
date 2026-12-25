@@ -1,5 +1,5 @@
 /**
- * Tokens de dise√±o de CotizaYa con las medidas de CrucePass: radios 24 / 18 / 999,
+ * Tokens de dise√±o de RecibosYa con las medidas de CrucePass: radios 24 / 18 / 999,
  * sombra suave 0 4 16 al 7 % y degradados de marca (√azul profundo ‚Üí √azul).
  */
 import { colores } from '../theme';

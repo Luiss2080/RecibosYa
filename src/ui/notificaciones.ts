@@ -25,7 +25,7 @@ export async function programarAvisoDiario(hora: HoraAviso, texto: { titulo: str
     let permiso = await N.getPermissionsAsync();
     if (!permiso.granted && pedirPermiso && permiso.canAskAgain) permiso = await N.requestPermissionsAsync();
     if (!permiso.granted) return 'sin_permiso';
-    if (Platform.OS === 'android') await N.setNotificationChannelAsync(CANAL, { name: 'Avisos de CotizaYa', importance: N.AndroidImportance.DEFAULT });
+    if (Platform.OS === 'android') await N.setNotificationChannelAsync(CANAL, { name: 'Avisos de RecibosYa', importance: N.AndroidImportance.DEFAULT });
     await N.cancelScheduledNotificationAsync(ID_AVISO).catch(() => undefined);
     await N.scheduleNotificationAsync({
       identifier: ID_AVISO,
@@ -72,7 +72,7 @@ export function useAbrirDesdeAviso(activo: boolean) {
   }, [activo]);
 }
 
-/** RP-04: aviso inmediato la primera vez que el cliente abre la cotización (sin pedir permiso de nuevo). */
+/** Aviso inmediato (por ejemplo, un cierre con faltante), sin pedir permiso de nuevo. */
 export async function avisarAhora(titulo: string, cuerpo: string, ruta: string): Promise<ResultadoAviso> {
   if (!avisosDisponibles) return 'no_disponible';
   try {

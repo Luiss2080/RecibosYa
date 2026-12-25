@@ -6,7 +6,7 @@ import { Pulsa, useDialogos } from './ui';
 
 type Red = { nombre: string; icono: keyof typeof FontAwesome6.glyphMap; color: string; url: string | null };
 
-/** Redes oficiales de CotizaYa. Sin URL todavía: se muestra «Muy pronto». */
+/** Redes oficiales de RecibosYa. Sin URL todavía: se muestra «Muy pronto». */
 const REDES: Red[] = [
   { nombre: 'WhatsApp', icono: 'whatsapp', color: '#25D366', url: null },
   { nombre: 'Facebook', icono: 'facebook', color: '#1877F2', url: null },
@@ -20,7 +20,7 @@ export function Redes() {
   const { avisar } = useDialogos();
   const abrir = (r: Red) => {
     if (r.url) void Linking.openURL(r.url);
-    else void avisar({ titulo: 'Muy pronto', mensaje: `Estamos preparando la página de CotizaYa en ${r.nombre}.`, icono: 'megaphone-outline', textoAceptar: 'Entendido' });
+    else void avisar({ titulo: 'Muy pronto', mensaje: `Estamos preparando la página de RecibosYa en ${r.nombre}.`, icono: 'megaphone-outline', textoAceptar: 'Entendido' });
   };
   return (
     <View className="items-center gap-s mt-l">
@@ -29,7 +29,7 @@ export function Redes() {
         {REDES.map((r) => (
           <Pulsa
             key={r.nombre}
-            accessibilityLabel={`CotizaYa en ${r.nombre}`}
+            accessibilityLabel={`RecibosYa en ${r.nombre}`}
             onPress={() => abrir(r)}
             className="w-[46px] h-[46px] rounded-[23px] bg-white items-center justify-center shadow-tarjeta"
           >

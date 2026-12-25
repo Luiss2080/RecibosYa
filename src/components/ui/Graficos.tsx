@@ -29,7 +29,7 @@ type PropsBarras = {
   describir: (d: SerieBarras) => string;
 };
 
-/** Barras dobles (por ejemplo cotizado y aceptado por mes) que crecen al aparecer. */
+/** Barras dobles (por ejemplo vendido por día o por mes) que crecen al aparecer. */
 export function BarrasDobles({ datos, colorA = colores.deuda, colorB = colores.primario, alto = 150, describir }: PropsBarras) {
   const pal = usePaleta();
   const [ancho, setAncho] = useState(0);

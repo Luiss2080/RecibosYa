@@ -1,4 +1,4 @@
-/** Archivos según la plataforma: cotizaciones y recibos en PDF, CSV, logo y respaldos. */
+/** Archivos según la plataforma: recibos y notas de venta en PDF, CSV, logo y respaldos. */
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
