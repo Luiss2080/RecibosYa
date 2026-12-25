@@ -156,7 +156,9 @@ export default function DetalleRecibo() {
   const verificacion = (
     <Aparece indice={3}>
       <Hoja relleno={espacios.xl} className="items-center gap-m">
-        <TituloSeccion titulo="Verificación" subtitulo="El cliente escanea y ve si es auténtico" />
+        <View className="self-stretch">
+          <TituloSeccion titulo="Verificación" subtitulo="El cliente escanea y ve si es auténtico" />
+        </View>
         <CodigoQR valor={enlaceVerificacion(r.token)} tamano={esTablet ? 220 : 180} etiqueta={`Código QR de verificación de ${num}`} />
         <View className="flex-row items-center gap-s rounded-pildora bg-marca-suave px-l py-s">
           <Ionicons name="shield-checkmark" size={18} color={pal.acento} />
