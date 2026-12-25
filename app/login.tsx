@@ -191,7 +191,13 @@ export default function Login() {
         </View>
         {/* El pie queda pegado abajo aunque el contenido no llene la pantalla (tablet). */}
         <View className="flex-1" />
-        <ImagenAncha source={imagenes.pieLogin} proporcion={proporciones.pieLogin} className="mt-m opacity-[0.95]" accessibilityIgnoresInvertColors />
+        <View className="mt-m">
+          <ImagenAncha source={imagenes.pieLogin} proporcion={proporciones.pieLogin} className="opacity-[0.95]" accessibilityIgnoresInvertColors />
+          {/* En oscuro, la parte clara de arriba del pie se funde con el fondo. */}
+          {pal.oscuro ? (
+            <LinearGradient colors={[pal.fondo, pal.fondo, pal.fondo + '00']} locations={[0, 0.3, 0.42]} style={StyleSheet.absoluteFill} pointerEvents="none" />
+          ) : null}
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
