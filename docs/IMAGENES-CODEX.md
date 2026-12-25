@@ -269,17 +269,21 @@ Rubro: {RUBRO}
 
 ## Inventario
 
-**Todas las imágenes de hoy son PROVISIONALES.** Codex se quedó sin cupo hasta el 26/12/2026 a las 22:20.
-Cuando vuelva, se generan con los prompts de arriba y se reemplazan en las mismas rutas, con un commit por imagen.
+**Estado (25/12/2026): las 38 imágenes son propias de RecibosYa, dibujadas (no de Codex).** Codex respondió, pero sin
+su herramienta de imágenes, así que con autorización del usuario se dibujaron como ilustraciones vectoriales SVG
+(planas, con degradados suaves, sombras y volumen, en la paleta azul de la sección 3, sin texto ni marcas) y se
+convirtieron a PNG con resvg, con la medida final de cada sección y transparencia real donde corresponde. Ya no queda
+ninguna imagen prestada de otras apps. Un commit por imagen («Imagen: <nombre>»).
 
-| Grupo | Estado provisional |
-|---|---|
-| `marca/` (icon, adaptive-icon, splash, favicon, pdf-marca) | Propias: degradado azul (#2563EB a #1E40AF) con un recibo blanco y un check verde, sin texto. Las dibuja un script con pngjs (en el equipo no hay Python ni Pillow). |
-| `cabeceras/`, `decor/` | Prestadas de CuentaClara (misma familia, azul cielo, escena de tienda). |
-| `ilustraciones/` | Prestadas de CuentaClara, AlquiLibre y FlashPay (tienda, recibo, marco QR, reporte, respaldo, operación fallida). |
-| `vacios/` | Prestadas de CuentaClara, AlquiLibre (recibos), TurnoYa (caja) y FlashPay (marco QR). |
-| `categorias/` | Prestadas de CuentaClara (abarrotes, bebidas, panadería como comida, higiene como belleza, otros), CotizaYa (imprenta, carpintería, instalación) y FlashPay (ropa). |
-| `bienvenida/` | Prestadas de CuentaClara (cobrar, confirmar, libreta). |
+| Grupo | Origen | Contenido |
+|---|---|---|
+| `marca/` (icon, adaptive-icon, splash, favicon, pdf-marca) | Dibujada | Recibo con franja azul, QR abstracto, sello con check y monedas ámbar; arco azul noche |
+| `cabeceras/` | Dibujada | Mostrador de bazar con estantes, teléfono con recibo, talonario, caja y monedas; ola azul noche en el pie |
+| `decor/card-curve` | Dibujada | Ola azul |
+| `ilustraciones/` (6) | Dibujada | Negocio con toldo, PDF compartido, verificación QR con escudo, caja abierta, respaldo en la nube, recibo anulado |
+| `vacios/` (11) | Dibujada | Una escena propia por estado vacío, con insignias «+», «?» y check |
+| `categorias/` (9) | Dibujada | Rubros sobre disco azul hielo |
+| `bienvenida/` (3) | Dibujada | Emite, verifica y cierra |
 
-**Revisión BRIEF7 (24/12):** siguen las prestadas de otras apps. Por decisión del usuario no se reemplazan por
-provisionales hechas a mano: se cambian todas juntas cuando Codex vuelva a tener cupo.
+Cuando Codex vuelva a tener su herramienta de imágenes, se pueden regenerar con los prompts de arriba en las mismas
+rutas (sin tocar código).
