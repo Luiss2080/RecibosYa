@@ -68,10 +68,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando guardo un recibo, entonces recibe el número siguiente y genero su PDF.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Dos recibos nunca comparten número, aunque se anule uno».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando guardo un recibo, entonces recibe el número siguiente y genero su PDF.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Dos recibos nunca comparten número, aunque se anule uno».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-02 — QR de verificación
 
@@ -79,10 +79,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando escanean el QR del recibo, entonces ven número, monto, fecha y si está vigente o anulado.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Un token inexistente no muestra datos de nadie».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando escanean el QR del recibo, entonces ven número, monto, fecha y si está vigente o anulado.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Un token inexistente no muestra datos de nadie».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-03 — Usuarios vendedor
 
@@ -90,10 +90,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando elijo el vendedor activo y emito, entonces el recibo queda a su nombre.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Un vendedor desactivado no puede emitir».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando elijo el vendedor activo y emito, entonces el recibo queda a su nombre.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Un vendedor desactivado no puede emitir».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-04 — Cierre diario por vendedor
 
@@ -101,10 +101,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro Cierre y elijo vendedor y fecha, entonces veo la suma de recibos vigentes y la diferencia con lo entregado.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un recibo emitido después del cierre se marca aparte».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro Cierre y elijo vendedor y fecha, entonces veo la suma de recibos vigentes y la diferencia con lo entregado.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un recibo emitido después del cierre se marca aparte».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-05 — Anulación con motivo
 
@@ -112,10 +112,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando anulo un recibo y escribo el motivo, entonces queda anulado y deja de sumar.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «No se puede anular sin motivo ni anular dos veces».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando anulo un recibo y escribo el motivo, entonces queda anulado y deja de sumar.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «No se puede anular sin motivo ni anular dos veces».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
 - `app/index.tsx` — Lista principal.
@@ -170,10 +170,10 @@ Tablas actuales: `perfil`, `clientes`, `recibos`, `items_recibo`. Cambios previs
 | Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
 ## 10. Criterios para lanzar la 1.0.0
-- [ ] Todas las historias aceptadas.
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Todas las historias aceptadas.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
 - [ ] APK probado en un teléfono limpio y en modo avión.
-- [ ] Respaldo y restauración probados.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario

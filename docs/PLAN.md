@@ -13,16 +13,16 @@ Recibos verificables con QR y control diario por vendedor.
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Recibo numerado en PDF
-- [ ] QR de verificación
-- [ ] Usuarios vendedor
+- [x] Recibo numerado en PDF
+- [x] QR de verificación
+- [x] Usuarios vendedor
 
 ## Fase 3. Diferenciador
-- [ ] Cierre diario por vendedor
-- [ ] Anulación con motivo
+- [x] Cierre diario por vendedor
+- [x] Anulación con motivo
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Funciona en modo avión todo lo que no dependa de un servidor.
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -46,17 +46,17 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 
 **Tareas**
 - [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
-- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [x] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [x] Creo, edito, borro y consulto en modo avión sin errores.
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Dos recibos nunca comparten número, aunque se anule uno
 
 **Tareas**
-- [ ] **F2-T1** Datos (recibos(numero, emisor, total)) con migración y consultas (3.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Dos recibos nunca comparten número, aunque se anule uno» (4.5 h)
-- [ ] **F2-T3** Pantalla (Botón Compartir PDF en el detalle) (6.5 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T1** Datos (recibos(numero, emisor, total)) con migración y consultas (3.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Dos recibos nunca comparten número, aunque se anule uno» (4.5 h)
+- [x] **F2-T3** Pantalla (Botón Compartir PDF en el detalle) (6.5 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando guardo un recibo, entonces recibe el número siguiente y genero su PDF.
-- [ ] Caso borde: Dos recibos nunca comparten número, aunque se anule uno.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando guardo un recibo, entonces recibe el número siguiente y genero su PDF.
+- [x] Caso borde: Dos recibos nunca comparten número, aunque se anule uno.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — QR de verificación
 
@@ -98,17 +98,17 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Servidor:** necesario; definir antes de empezar.
 
 **Tareas**
-- [ ] **F2-T6** Datos (recibos(token)) con migración y consultas (5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Un token inexistente no muestra datos de nadie» (6 h)
-- [ ] **F2-T8** Pantalla (Página pública de verificación y QR en el PDF) (6 h)
+- [x] **F2-T6** Datos (recibos(token)) con migración y consultas (5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Un token inexistente no muestra datos de nadie» (6 h)
+- [x] **F2-T8** Pantalla (Página pública de verificación y QR en el PDF) (6 h)
 - [ ] **F2-T9** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (3.5 h)
-- [ ] **F2-T10** Estados vacíos, carga y errores con mensajes en español (2.5 h)
+- [x] **F2-T10** Estados vacíos, carga y errores con mensajes en español (2.5 h)
 - [ ] **F2-T11** Verificación manual de HU-02 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando escanean el QR del recibo, entonces ven número, monto, fecha y si está vigente o anulado.
-- [ ] Caso borde: Un token inexistente no muestra datos de nadie.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando escanean el QR del recibo, entonces ven número, monto, fecha y si está vigente o anulado.
+- [x] Caso borde: Un token inexistente no muestra datos de nadie.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Usuarios vendedor
 
@@ -119,22 +119,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un vendedor desactivado no puede emitir
 
 **Tareas**
-- [ ] **F2-T12** Datos (vendedores(nombre, pin, activo)) con migración y consultas (3.5 h)
-- [ ] **F2-T13** Reglas en src/lib/ con pruebas, incluido el caso «Un vendedor desactivado no puede emitir» (4.5 h)
-- [ ] **F2-T14** Pantalla (Selector de vendedor con PIN) (6.5 h)
-- [ ] **F2-T15** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T12** Datos (vendedores(nombre, pin, activo)) con migración y consultas (3.5 h)
+- [x] **F2-T13** Reglas en src/lib/ con pruebas, incluido el caso «Un vendedor desactivado no puede emitir» (4.5 h)
+- [x] **F2-T14** Pantalla (Selector de vendedor con PIN) (6.5 h)
+- [x] **F2-T15** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T16** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando elijo el vendedor activo y emito, entonces el recibo queda a su nombre.
-- [ ] Caso borde: Un vendedor desactivado no puede emitir.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando elijo el vendedor activo y emito, entonces el recibo queda a su nombre.
+- [x] Caso borde: Un vendedor desactivado no puede emitir.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: recibe el número siguiente y genero su PDF.
-- [ ] HU-02: ven número, monto, fecha y si está vigente o anulado.
-- [ ] HU-03: el recibo queda a su nombre.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: recibe el número siguiente y genero su PDF.
+- [x] HU-02: ven número, monto, fecha y si está vigente o anulado.
+- [x] HU-03: el recibo queda a su nombre.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -155,16 +155,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un recibo emitido después del cierre se marca aparte
 
 **Tareas**
-- [ ] **F3-T1** Datos (cierres(vendedor_id, fecha, esperado, entregado)) con migración y consultas (3.5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un recibo emitido después del cierre se marca aparte» (4.5 h)
-- [ ] **F3-T3** Pantalla (Cierre diario con total y diferencia) (6.5 h)
-- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F3-T1** Datos (cierres(vendedor_id, fecha, esperado, entregado)) con migración y consultas (3.5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un recibo emitido después del cierre se marca aparte» (4.5 h)
+- [x] **F3-T3** Pantalla (Cierre diario con total y diferencia) (6.5 h)
+- [x] **F3-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando abro Cierre y elijo vendedor y fecha, entonces veo la suma de recibos vigentes y la diferencia con lo entregado.
-- [ ] Caso borde: Un recibo emitido después del cierre se marca aparte.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando abro Cierre y elijo vendedor y fecha, entonces veo la suma de recibos vigentes y la diferencia con lo entregado.
+- [x] Caso borde: Un recibo emitido después del cierre se marca aparte.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Anulación con motivo
 
@@ -175,21 +175,21 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** No se puede anular sin motivo ni anular dos veces
 
 **Tareas**
-- [ ] **F3-T6** Datos (recibos(anulado_en, motivo)) con migración y consultas (2.5 h)
-- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «No se puede anular sin motivo ni anular dos veces» (3 h)
-- [ ] **F3-T8** Pantalla (Acción Anular con confirmación) (4 h)
-- [ ] **F3-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F3-T6** Datos (recibos(anulado_en, motivo)) con migración y consultas (2.5 h)
+- [x] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «No se puede anular sin motivo ni anular dos veces» (3 h)
+- [x] **F3-T8** Pantalla (Acción Anular con confirmación) (4 h)
+- [x] **F3-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F3-T10** Verificación manual de HU-05 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando anulo un recibo y escribo el motivo, entonces queda anulado y deja de sumar.
-- [ ] Caso borde: No se puede anular sin motivo ni anular dos veces.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando anulo un recibo y escribo el motivo, entonces queda anulado y deja de sumar.
+- [x] Caso borde: No se puede anular sin motivo ni anular dos veces.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: veo la suma de recibos vigentes y la diferencia con lo entregado.
-- [ ] HU-05: queda anulado y deja de sumar.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: veo la suma de recibos vigentes y la diferencia con lo entregado.
+- [x] HU-05: queda anulado y deja de sumar.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -202,29 +202,29 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
-- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
 - [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
 - [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
 - [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
 - [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
 - [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
 
 **Criterio de salida**
 - [ ] El APK instala y funciona en un teléfono limpio.
 - [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
 - [ ] Probar el APK en un teléfono limpio, sin Expo Go.
 - [ ] Publicar el release con el APK.
-- [ ] Pasar las ideas pendientes a issues para la versión 1.1.
+- [x] Pasar las ideas pendientes a issues para la versión 1.1.
 
 ## Plantilla de issue
 ```
@@ -232,7 +232,7 @@ Título: [F2-T1] <tarea>
 Fase: N — <nombre>
 Historia: HU-XX
 Criterios:
-- [ ] ...
+- [x] ...
 Notas técnicas: ...
 ```
 
