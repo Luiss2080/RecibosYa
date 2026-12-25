@@ -28,9 +28,9 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Lista de registros de RecibosYa" /></a><br /><sub>Inicio</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para registrar recibo" /></a><br /><sub>Formulario</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un registro de RecibosYa" /></a><br /><sub>Detalle</sub></td>
+    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Inicio de RecibosYa con lo vendido hoy" /></a><br /><sub>Inicio</sub></td>
+    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para emitir un recibo" /></a><br /><sub>Emitir</sub></td>
+    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un recibo con su QR de verificación" /></a><br /><sub>Detalle con QR</sub></td>
   </tr>
 </table>
 
@@ -39,45 +39,31 @@ Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con da
 Flujo principal:
 
 ```text
-Inicio (lista) → Registrar → Detalle → agregar datos y ver el resumen
+Elegir quién cobra (PIN) → Emitir → Compartir PDF o WhatsApp → Verificar con QR → Cierre del día
 ```
 
 ## ✨ Características
 
 | Característica | Detalle |
 |---|---|
-| Lista y alta, pantalla de detalle y formularios | Recibos con ítems y total |
-| Base de datos local SQLite y validaciones con pruebas | Programado |
-
-### 📝 Cómo se usa
-
-1. En **Inicio**, toca **Registrar recibo** y completa el formulario.
-2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
-3. En el detalle se ve **total del recibo** y se agregan: ítems.
-
-### Datos que registra
-
-**Recibo**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Cliente | Texto | Sí |
-| Concepto | Texto | No |
-
-**Ítems**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Descripción | Texto | Sí |
-| Cantidad | Número mayor que cero | Sí |
-| Precio unitario (Bs) | Número mayor que cero | Sí |
+| Recibos y notas de venta | Número correlativo sin saltos, con prefijo propio (por ejemplo BR-000012) |
+| Productos frecuentes y clientes | Favoritos, categorías, NIT o CI y «Consumidor final» |
+| PDF con logo y QR | Se comparte por WhatsApp con plantillas editables |
+| Verificación | Con la cámara o escribiendo un código de 12 caracteres |
+| Vendedores con PIN | Cada recibo queda a nombre de quien cobró; un vendedor desactivado no emite |
+| Cierre del día | Esperado contra entregado, conteo de billetes y lo emitido después del cierre aparte |
+| Anulación con motivo | Nunca se borra un recibo: queda anulado, con sello en el PDF, y deja de sumar |
+| Resumen | Día y mes, por vendedor, medio de pago y producto |
+| Respaldo | Archivo JSON para guardar y restaurar |
 
 ### Reglas que aplica la app
 
-- El número de recibo se asigna solo, de forma correlativa.
-- El total es la suma de cantidad × precio de cada ítem.
-- Todavía no genera el recibo en PDF.
-- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
+- RP-01: dos recibos nunca comparten número, aunque se anule uno.
+- RP-02: un código inexistente no muestra datos de nadie.
+- RP-03: un vendedor desactivado no puede emitir.
+- RP-04: un recibo emitido después del cierre se marca aparte.
+- RP-05: no se puede anular sin motivo ni anular dos veces.
+- Los datos se guardan solo en el teléfono. Cuentas de prueba en [CREDENCIALES](docs/CREDENCIALES.md).
 
 ## 🏗️ Arquitectura
 
@@ -143,13 +129,9 @@ npx tsc --noEmit
 
 ## 🚧 Lo que todavía no existe
 
-- Editar y borrar registros.
-- Recibo numerado en PDF.
-- QR de verificación (requiere servidor).
-- Usuarios vendedor.
-- Cierre diario por vendedor.
-- Anulación con motivo.
-- Prueba en un teléfono real: hasta ahora se ejecutó en la versión web.
+- La página pública de verificación en internet: hoy se verifica en el teléfono del negocio (requiere servidor).
+- Imágenes definitivas: las actuales son provisionales hasta generarlas con Codex.
+- Prueba en un teléfono real y APK: hasta ahora se ejecutó en la versión web.
 
 ### 🗺️ Roadmap
 
