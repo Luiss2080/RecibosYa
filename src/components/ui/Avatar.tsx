@@ -5,13 +5,13 @@ import { iniciales } from '../../lib/format';
 import { usePaleta } from '../../ui/paleta';
 import { Text } from '../Texto';
 
-/** Colores de fondo para los avatares: siempre el mismo para el mismo nombre. */
+/** Colores de fondo para los avatares (azules y ámbar de la marca): siempre el mismo para el mismo nombre. */
 export const TONOS = [
   ['#dbeafe', '#1e40af'],
   ['#DBEAFE', '#1D4ED8'],
-  ['#CCFBF1', '#0F766E'],
-  ['#EDE9FE', '#6D28D9'],
-  ['#FCE7F3', '#BE185D'],
+  ['#BFDBFE', '#1E3A8A'],
+  ['#E2E8F0', '#172554'],
+  ['#FFEDD5', '#C2410C'],
   ['#FEF3C7', '#B45309'],
   ['#dbeafe', '#1e40af'],
 ] as const;
