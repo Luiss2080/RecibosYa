@@ -103,3 +103,26 @@ pasada) o **imposible sin teléfono o servidor externo**.
 | Responsive en celular y tablet | hecho ahora | columnas en tablet en emitir, detalle, cierre e historial |
 | Archivos de 300 líneas como máximo | hecho | verificado al cerrar |
 | Imágenes de Codex | provisional | Codex sin cuota hasta el 26/12. Ver `docs/IMAGENES-CODEX.md`. |
+
+## Revisión final BRIEF7
+
+Recorrido en celular (412×915) y tablet (820×1180), claro y oscuro, con Carmen (dueña), José (vendedor) y Diego
+(negocio vacío). Los tres turnos de Expo estaban ocupados, así que se usó `expo export --dev` (con rutas síncronas
+solo para la exportación) servido en el puerto 8098. No hubo errores de la app en la consola.
+
+| Hallazgo | Gravedad | Corrección |
+|---|---|---|
+| Gráfico del Resumen: con `colorA="transparent"` el degradado seguía empezando en naranja y dejaba un trozo de barra; la barra quedaba corrida a la derecha | media | `BarrasDobles` acepta `sencilla`: solo dibuja la serie b, centrada |
+| Cierre: «1 recibos vigentes» | media | singular y plural |
+| Avatares con violeta, rosa y verde azulado (colores de otras apps) | media | tonos azules y ámbar de la marca |
+| Login en tablet: la foto de cabecera se cortaba con un borde duro y el pie no llegaba al final de la pantalla | media | degradado al fondo cuando la foto se recorta y el pie queda pegado abajo |
+| Login en oscuro: la parte clara del pie se veía como un bloque gris | media | degradado al fondo oscuro sobre la parte alta del pie |
+| Detalle del recibo: el título «Verificación» quedaba centrado | baja | alineado a la izquierda como las demás tarjetas |
+
+Comprobado en pantalla: los títulos de las listas del cierre quedan dentro de su tarjeta en tablet; el gráfico del
+Resumen muestra una sola barra por día, sin la barra vacía. Acciones reales: crear, editar y borrar un producto;
+crear un cliente; emitir un recibo (BR-000107); exportar el respaldo (descarga `recibosya-respaldo-AAAA-MM-DD.json`).
+José no entra a Vendedores ni a Resumen (solo la dueña). Diego ve los estados vacíos ilustrados.
+
+Pendiente: las imágenes siguen siendo las provisionales prestadas de otras apps hasta que Codex tenga cupo
+(ver `docs/IMAGENES-CODEX.md`).

@@ -280,3 +280,6 @@ Cuando vuelva, se generan con los prompts de arriba y se reemplazan en las misma
 | `vacios/` | Prestadas de CuentaClara, AlquiLibre (recibos), TurnoYa (caja) y FlashPay (marco QR). |
 | `categorias/` | Prestadas de CuentaClara (abarrotes, bebidas, panadería como comida, higiene como belleza, otros), CotizaYa (imprenta, carpintería, instalación) y FlashPay (ropa). |
 | `bienvenida/` | Prestadas de CuentaClara (cobrar, confirmar, libreta). |
+
+**Revisión BRIEF7 (24/12):** siguen las prestadas de otras apps. Por decisión del usuario no se reemplazan por
+provisionales hechas a mano: se cambian todas juntas cuando Codex vuelva a tener cupo.
