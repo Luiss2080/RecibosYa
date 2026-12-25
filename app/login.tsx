@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSesion } from '../src/auth';
@@ -28,6 +28,8 @@ const CUENTAS: CuentaDemo[] = CUENTAS_DEMO.map((c) => ({
 export default function Login() {
   const pal = usePaleta();
   const { top } = useSafeAreaInsets();
+  // En tablet la foto es más alta que la cabecera (330 px) y se recorta: se funde con el fondo.
+  const recortada = useWindowDimensions().width / proporciones.cabeceraLogin > 330;
   const { entrar } = useSesion();
   const { avisar } = useDialogos();
   const prefs = usePreferencias();
@@ -97,6 +99,9 @@ export default function Login() {
             style={StyleSheet.absoluteFill}
             pointerEvents="none"
           />
+          {recortada ? (
+            <LinearGradient colors={[pal.fondo + '00', pal.fondo]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 110 }} pointerEvents="none" />
+          ) : null}
           <View className="absolute left-xl gap-[2px]" style={{ top: top + espacios.xl }}>
             <Image source={imagenes.logo} style={{ width: 68, height: 68, borderRadius: 18, borderWidth: 3, borderColor: colores.blanco }} accessibilityLabel="Logo de RecibosYa" />
             <Text className="text-[32px] font-extra text-marca-oscuro tracking-[-0.5px] mt-[8px]" style={{ ...halo }} accessibilityRole="header">
@@ -184,6 +189,8 @@ export default function Login() {
           <Ionicons name="cloud-offline-outline" size={14} color={pal.gris} />
           <Text className="text-gris text-[12px]">Funciona sin internet · Tus datos quedan en este teléfono</Text>
         </View>
+        {/* El pie queda pegado abajo aunque el contenido no llene la pantalla (tablet). */}
+        <View className="flex-1" />
         <ImagenAncha source={imagenes.pieLogin} proporcion={proporciones.pieLogin} className="mt-m opacity-[0.95]" accessibilityIgnoresInvertColors />
       </ScrollView>
     </KeyboardAvoidingView>
