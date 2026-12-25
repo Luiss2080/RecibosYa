@@ -142,9 +142,11 @@ export default function CierreDia() {
 
   const lista = (titulo: string, subtitulo: string, filas: Recibo[], indice: number) =>
     filas.length ? (
-      <Aparece indice={indice} className="gap-m">
-        <TituloSeccion titulo={titulo} subtitulo={subtitulo} />
-        <Hoja relleno={espacios.m}>
+      <Aparece indice={indice}>
+        <Hoja relleno={espacios.m} className="gap-s">
+          <View className="px-s pt-s">
+            <TituloSeccion titulo={titulo} subtitulo={subtitulo} />
+          </View>
           {filas.map((r, i) => (
             <View key={r.id}>
               {i > 0 ? <Separador /> : null}
