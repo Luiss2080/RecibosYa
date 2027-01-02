@@ -7,6 +7,9 @@
   <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite" />
+  <img src="https://img.shields.io/badge/NativeWind-4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="NativeWind con Tailwind" />
+  <img src="https://img.shields.io/badge/tests-65%20pasan-339933?style=for-the-badge&logo=jest&logoColor=white" alt="65 pruebas con Jest, todas en verde" />
+  <img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI con GitHub Actions" />
   <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT" />
   <img src="https://img.shields.io/github/last-commit/Luiss2080/RecibosYa" alt="Último commit" />
   <img src="https://img.shields.io/badge/PRs-bienvenidos-brightgreen.svg" alt="PRs bienvenidos" />
@@ -20,21 +23,31 @@
   </p>
 </div>
 
-**RecibosYa** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
+**RecibosYa** es una app móvil (Expo + React Native, Android e iOS) para negocios con cobradores o vendedores en calle. Funciona **sin conexión**: todo se guarda en una base SQLite en el teléfono. Emite recibos y notas de venta con número correlativo, PDF con logo y QR de verificación que se comparte por WhatsApp, y cuadra la caja al cierre de cada día. Hay dos roles: el **dueño** administra todo y el **vendedor** emite y ve su cierre. **No** es todavía una app publicada: se ejecutó y probó en su versión web y hay un APK de prueba, pero falta probarla en un teléfono real (ver [limitaciones](#-lo-que-todavía-no-existe)).
 
-**Para:** Negocios con cobradores o vendedores en calle · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+**Para:** negocios con cobradores o vendedores en calle · **Estado:** en desarrollo
 
 ## 🎬 Vista rápida
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Inicio de RecibosYa con lo vendido hoy" /></a><br /><sub>Inicio</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para emitir un recibo" /></a><br /><sub>Emitir</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un recibo con su QR de verificación" /></a><br /><sub>Detalle con QR</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/inicio.png" width="85%" alt="Inicio de RecibosYa con el saludo a la dueña, lo vendido hoy en Bs, recibos del día, anulados, acumulado del mes, recibos por cerrar y accesos a Emitir, Verificar y Cierre" />
+</p>
 
-Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
+<sub>Capturas reales de la app ejecutada en su versión web (`npm run web`, Chromium headless, 390×844 a doble densidad) con los datos de demostración del modo desarrollo. En Android o iOS puede verse con pequeñas diferencias.</sub>
+
+| Emitir un recibo | Detalle con QR y PDF |
+|---|---|
+| <img src="docs/screenshots/nuevo.png" alt="Formulario para emitir un recibo o nota de venta con cliente, medio de pago y concepto" /> | <img src="docs/screenshots/detalle.png" alt="Detalle de la nota de venta BR-000104 con monto en Bs, cliente, vendedor, medio de pago, ítems y botones para compartir el PDF y WhatsApp" /> |
+| **Cierre del día** | **Resumen del día y del mes** |
+| <img src="docs/screenshots/cierre.png" alt="Cierre del día por vendedor con lo esperado, el monto entregado y el botón para contar billetes y monedas" /> | <img src="docs/screenshots/resumen.png" alt="Resumen con lo vendido, cantidad de recibos y notas, anulados, diferencia de cierres y gráfico de los últimos 7 días" /> |
+| **Clientes y sus compras** | **Verificar con QR o código** |
+| <img src="docs/screenshots/clientes.png" alt="Lista de clientes con buscador, filtros, favoritos y el total comprado por cada uno en Bs" /> | <img src="docs/screenshots/verificar.png" alt="Pantalla para verificar un recibo escaneando su QR o escribiendo el código" /> |
+
+**Otras pantallas (390×844)**
+
+| Historial de recibos | Productos frecuentes | Respaldo de datos |
+|---|---|---|
+| <img src="docs/screenshots/movil-recibos.png" width="260" alt="Historial con 106 documentos, buscador, filtros por día y tipo, total vigente y recibos agrupados por fecha" /> | <img src="docs/screenshots/movil-productos.png" width="260" alt="Lista de 26 productos frecuentes con categorías, unidad, veces usado y precio en Bs" /> | <img src="docs/screenshots/movil-respaldo.png" width="260" alt="Respaldo de datos con los botones para guardar y restaurar un archivo y la lista de lo que incluye" /> |
 
 Flujo principal:
 
@@ -54,7 +67,12 @@ Elegir quién cobra (PIN) → Emitir → Compartir PDF o WhatsApp → Verificar 
 | Cierre del día | Esperado contra entregado, conteo de billetes y lo emitido después del cierre aparte |
 | Anulación con motivo | Nunca se borra un recibo: queda anulado, con sello en el PDF, y deja de sumar |
 | Resumen | Día y mes, por vendedor, medio de pago y producto |
-| Respaldo | Archivo JSON para guardar y restaurar |
+| Historial | Búsqueda, filtros, agrupado por día y exportación a CSV |
+| Clientes y productos | Altas, favoritos y total comprado por cliente; productos frecuentes por categoría |
+| Roles y usuarios | Dueño y vendedor con permisos distintos; registro de un negocio nuevo y cuentas de vendedor |
+| Avisos, mensajes y ayuda | Avisos del día, plantillas de WhatsApp editables, preguntas frecuentes, reclamos y sugerencias |
+| Preferencias | Tema claro, oscuro o del sistema, tamaño de texto y menos animaciones |
+| Respaldo | Archivo JSON para guardar y restaurar (no incluye usuarios ni contraseñas) |
 
 ### Reglas que aplica la app
 
@@ -100,6 +118,7 @@ RecibosYa/
 |---|---|
 | Node.js | 20 o superior |
 | Teléfono o emulador | Expo Go, o un emulador de Android o iOS |
+| Versión web (opcional) | `npm run web` (puerto 8098) |
 
 1. Clona el repositorio e instala las dependencias.
    ```bash
@@ -116,22 +135,25 @@ RecibosYa/
 ## 🧪 Pruebas
 
 ```bash
-npm test
-npx tsc --noEmit
+npm test            # Jest (jest-expo)
+npm run typecheck   # tsc --noEmit
+npm run lint        # expo lint
 ```
+
+Última ejecución: **65 pruebas en 17 suites, todas pasan**; `tsc --noEmit` y `expo lint` sin errores.
 
 ## 🔒 Seguridad
 
 - Los datos se guardan solo en el dispositivo, en una base SQLite local. No hay servidor, cuentas ni sincronización.
 - La app no pide contraseña: quien tenga el teléfono desbloqueado puede ver los registros.
-- No hay copia de seguridad: si se borra la app o se pierde el teléfono, se pierden los datos.
+- La copia de seguridad es manual: guarda un archivo desde «Respaldo de datos». Si no lo haces y se borra la app o se pierde el teléfono, se pierden los datos.
 - Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
 
 ## 🚧 Lo que todavía no existe
 
 - La página pública de verificación en internet: hoy se verifica en el teléfono del negocio (requiere servidor).
-- Imágenes definitivas: las actuales son provisionales hasta generarlas con Codex.
-- Prueba en un teléfono real y APK: hasta ahora se ejecutó en la versión web.
+- Imágenes definitivas: las actuales son provisionales (ver [inventario](docs/IMAGENES-CODEX.md)).
+- Prueba en un teléfono real: hasta ahora se ejecutó en la versión web; el APK de prueba (`npm run build:apk`, requiere EAS) no se ha comprobado en un dispositivo.
 
 ### 🗺️ Roadmap
 
@@ -144,7 +166,7 @@ npx tsc --noEmit
 
 ## 🤝 Contribuir
 
-Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
+Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
 ## 📄 Licencia
 
